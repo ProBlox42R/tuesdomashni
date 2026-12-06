@@ -1,25 +1,100 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <title>Login screen</title>
-        <link rel="stylesheet" href="assets/styles.css">
-        <link rel="icon" type="image/png" href="/assets/favicon-96x96.png" sizes="96x96" />
-        <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
-        <link rel="shortcut icon" href="/assets/favicon.ico" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
-        <meta name="apple-mobile-web-app-title" content="Dashboard" />
-        <link rel="manifest" href="/assets/site.webmanifest" />
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-        </head>
-        <body>
-           <div class="formcard">
-            <form id="logincard">
-                <label for="email">Email</label>
-                <input id="email" type="email" placeholder="yourname@example.com" required />
-                <label for="password">Password</label>
-                <input id="password" type="password" placeholder="**********" required />
-                <button type="submit">Login</button>
-                </form>
-                </div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f1f0ff">
+  <title>Activity | CarBNP Product</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">C</span><strong>CarBNP Product</strong></div>
+      <nav aria-label="Main navigation">
+        <p class="nav-heading">Workspace</p>
+        <a href="#home">⌂ &nbsp; Home</a>
+        <a href="#self-driving">◉ &nbsp; Self-driving</a>
+        <a class="active" href="#activity">◷ &nbsp; Activity</a>
+        <a href="#people">♙ &nbsp; People and groups</a>
+        <p class="nav-heading">Popular</p>
+        <a href="#dashboards">▤ &nbsp; Dashboards</a>
+        <a href="#product-analytics">▥ &nbsp; Product analytics</a>
+        <a href="#web-analytics">◔ &nbsp; Web analytics</a>
+        <a href="#ai">◎ &nbsp; AI observability</a>
+        <a href="#replay">◉ &nbsp; Session replay</a>
+        <a href="#flags">◧ &nbsp; Feature flags</a>
+        <a href="#experiments">♧ &nbsp; Experiments</a>
+        <a href="#errors">△ &nbsp; Error tracking</a>
+        <a href="#logs">⌁ &nbsp; Logs</a>
+        <p class="nav-heading">Your workspace</p>
+        <a href="#settings">⚙ &nbsp; Settings</a>
+        <a href="#more">☰ &nbsp; More</a>
+      </nav>
+    </aside>
 
+    <main class="main-content" id="activity">
+      <header class="topbar">
+        <span class="breadcrumb">CarBNP Product <span class="muted">/</span> Activity</span>
+        <div class="top-actions"><span class="tag">LIVE</span><button class="quiet-button" type="button">Help</button><span class="avatar">C</span></div>
+      </header>
 
+      <section class="invite panel" aria-label="Team invitation">
+        <p><strong>ⓘ &nbsp; Get more out of PostHog by inviting your team for free</strong></p>
+        <button class="outline-button" type="button">＋ &nbsp; Invite team members</button>
+      </section>
+
+      <nav class="tabs" aria-label="Activity views">
+        <a class="selected" href="#events">◷ &nbsp; Events</a>
+        <a href="#live">◉ &nbsp; Live</a>
+        <a href="#sessions">◴ &nbsp; Sessions</a>
+      </nav>
+
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">INSIGHTS</p>
+          <h1>Activity</h1>
+          <p class="description">Explore your events or see real-time events from your app or website.</p>
+        </div>
+        <span class="tag">All events</span>
+      </section>
+
+      <section class="toolbar" aria-label="Event filters">
+        <button class="filter-button" type="button">▦ &nbsp; Last 24 hours &nbsp;⌄</button>
+        <button class="filter-button" type="button">Select an event &nbsp;⌄</button>
+        <button class="filter-button" type="button">＋ &nbsp; Property filters</button>
+        <span class="toolbar-spacer"></span>
+        <button class="filter-button" type="button">Filter out internal and test users &nbsp; <span class="toggle">●</span></button>
+        <button class="filter-button" type="button">PostHog default view &nbsp;⌄</button>
+      </section>
+
+      <section class="table-tools">
+        <button class="filter-button" type="button">⟳ &nbsp; Reload</button>
+        <div class="tool-group">
+          <button class="filter-button" type="button">☷ &nbsp; Configure columns</button>
+          <button class="filter-button" type="button">⇩ &nbsp; Export &nbsp;⌄</button>
+          <button class="filter-button" type="button">▤ &nbsp; Open as new insight &nbsp;⌄</button>
+        </div>
+      </section>
+
+      <section class="events panel" id="events" aria-label="Recent events">
+        <table>
+          <thead>
+            <tr><th>EVENT</th><th>PERSON</th><th>URL / SCREEN</th><th>LIBRARY</th><th>TIME</th><th></th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="event-icon">↕</span> Application Backgrounded</td><td><span class="person-dot">0</span> 01a1ed23-7060-70ae-bd1d-94b48d179ce8</td><td>/map</td><td>posthog-react-native</td><td>34 minutes ago</td><td><button class="row-button" type="button" aria-label="More options">•••</button></td></tr>
+            <tr><td><span class="event-icon">↕</span> 🏙 Screen</td><td><span class="person-dot">0</span> 01a1ed23-7060-70ae-bd1d-94b48d179ce8</td><td>/map</td><td>posthog-react-native</td><td>35 minutes ago</td><td><button class="row-button" type="button" aria-label="More options">•••</button></td></tr>
+            <tr><td><span class="event-icon">↕</span> parking_space_viewed</td><td><span class="person-dot">0</span> 01a1ed23-7060-70ae-bd1d-94b48d179ce8</td><td>/parking-details</td><td>posthog-react-native</td><td>35 minutes ago</td><td><button class="row-button" type="button" aria-label="More options">•••</button></td></tr>
+            <tr><td><span class="event-icon">↕</span> 🏙 Screen</td><td><span class="person-dot">0</span> 01a1ed23-7060-70ae-bd1d-94b48d179ce8</td><td>/parking-details</td><td>posthog-react-native</td><td>36 minutes ago</td><td><button class="row-button" type="button" aria-label="More options">•••</button></td></tr>
+            <tr><td><span class="event-icon">↕</span> 🏙 Screen</td><td><span class="person-dot">0</span> 01a1ed23-7060-70ae-bd1d-94b48d179ce8</td><td>/map</td><td>posthog-react-native</td><td>36 minutes ago</td><td><button class="row-button" type="button" aria-label="More options">•••</button></td></tr>
+            <tr><td><span class="event-icon">↕</span> 🏙 Screen</td><td><span class="person-dot">0</span> 01a1ed23-7060-70ae-bd1d-94b48d179ce8</td><td>/history</td><td>posthog-react-native</td><td>36 minutes ago</td><td><button class="row-button" type="button" aria-label="More options">•••</button></td></tr>
+            <tr><td><span class="event-icon">↕</span> location_search_performed</td><td><span class="person-dot">0</span> 01a1ed23-7060-70ae-bd1d-94b48d179ce8</td><td>/map</td><td>posthog-react-native</td><td>37 minutes ago</td><td><button class="row-button" type="button" aria-label="More options">•••</button></td></tr>
+          </tbody>
+        </table>
+      </section>
+      <footer class="footer-note">Showing recent events from your project</footer>
+    </main>
+  </div>
+</body>
+</html>
