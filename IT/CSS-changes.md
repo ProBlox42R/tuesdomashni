@@ -1,32 +1,32 @@
-# Complete explanation of `assets/styles.css`
+# Пълно обяснение на `assets/styles.css`
 
-This document explains every CSS rule in `IT/assets/styles.css` and how it changes the Activity dashboard. It is written to help explain the design to a teacher and to understand CSS as a complete system.
+Този документ обяснява всяко CSS правило от `IT/assets/styles.css` и начина, по който стилизира Activity таблото. Материалът е пригоден за обяснение пред учител и за разбиране на цялостната структура на CSS.
 
-## 1. What CSS is in this file
+## 1. Какво е CSS и как работи този файл
 
-CSS controls the presentation of HTML:
+CSS контролира външния вид и оформлението на HTML елементите.
 
 ```css
-selector {
-  property: value;
+селектор {
+  свойство: стойност;
 }
 ```
 
-- The **selector** finds the HTML element or elements to style.
-- The **property** is the visual feature being changed.
-- The **value** describes how the property should look.
-- A declaration ends with `;`.
-- A group of declarations inside `{ }` is called a **CSS rule**.
+- **Селекторът** намира HTML елемента или елементите, които ще бъдат стилизирани.
+- **Свойството** определя какъв аспект се променя — например цвят, шрифт или размер.
+- **Стойността** показва конкретното оформление.
+- След всяка декларация се поставя `;`.
+- Група от декларации в `{ }` се нарича **CSS правило**.
 
-The stylesheet is connected to the page by this line in `IT/index.html`:
+Стиловият файл се свързва с документа така:
 
 ```html
 <link rel="stylesheet" href="assets/styles.css">
 ```
 
-The browser reads the HTML, finds this link, downloads `styles.css`, and applies its rules to matching elements.
+Браузърът зарежда HTML документа, намира връзката към CSS и прилага подходящите правила към HTML елементите.
 
-## 2. Universal box model
+## 2. Универсален box model
 
 ```css
 * {
@@ -34,17 +34,17 @@ The browser reads the HTML, finds this link, downloads `styles.css`, and applies
 }
 ```
 
-`*` is the universal selector. It selects every element on the page.
+`*` е универсален селектор и избира всички елементи.
 
-`box-sizing: border-box` changes the width and height calculation for every element. With this value:
+`box-sizing: border-box` включва следните промени:
 
-- `width` includes the content, padding, and border.
-- The element does not become wider by adding padding or borders.
-- It makes layout sizing more predictable.
+- вътрешната област, `padding` и `border` се включват в зададената ширина;
+- елементът не става по-широк, когато му се добави рамка или вътрешно отстояние;
+- размерите на оформлението стават по-предсказуеми.
 
-For example, an element with `width: 100%`, padding, and borders stays inside its container instead of becoming wider than its declared size.
+Например елемент с `width: 100%`, рамка и padding остава в границите на родителския контейнер.
 
-## 3. Page body
+## 3. Оформяне на страницата
 
 ```css
 body {
@@ -58,19 +58,19 @@ body {
 }
 ```
 
-This rule styles the `<body>`, which contains the complete dashboard.
+Това правило стилизира `<body>`, който съдържа цялата страница.
 
-- `margin: 0` removes the browser's default outer margin around the body.
-- `padding: 20px` creates 20 pixels of space around the dashboard. This is on all four sides.
-- `background-color: #f1f0ff` gives the page a very light purple background.
-- `color: #17152e` sets dark purple as the inherited default text color.
-- `font-family: Arial, sans-serif` uses Arial when available. If Arial is unavailable, the browser uses any available sans-serif font.
-- `font-size: 15px` sets the default text size.
-- `line-height: 1.5` gives each line a height equal to 1.5 times the font size. It improves readability.
+- `margin: 0` премахва браузърното външно отстояние около тялото.
+- `padding: 20px` оставя 20 пиксела свободно пространство около таблото от всички страни.
+- `background-color: #f1f0ff` задава светло лилав фон на страницата.
+- `color: #17152e` задава тъмно лилав цвят на текста по подразбиране.
+- `font-family: Arial, sans-serif` използва Arial и, ако той липсва, друг шрифт без засечки.
+- `font-size: 15px` задава основен размер на текста.
+- `line-height: 1.5` прави височината на реда 1,5 пъти по-голяма от размера на шрифта.
 
-Many child elements inherit `color`, `font-family`, `font-size`, and `line-height` from the body unless they have an overriding rule.
+Цвятът и основните шрифтови стойности се наследяват от `body`, освен ако дете елемент има собствено изрично CSS правило.
 
-## 4. Buttons
+## 4. Бутони
 
 ```css
 button {
@@ -83,16 +83,16 @@ button {
 }
 ```
 
-This rule styles every `<button>` in the HTML.
+Това стилизира всички `<button>` елементи.
 
-- `padding: 9px 12px` adds 9 pixels of vertical and 12 pixels of horizontal space inside each button.
-- `background-color: white` makes the button white.
-- `color: #292832` makes the text dark gray.
-- `border: 1px solid #deded7` adds a 1-pixel, solid, light-gray border.
-- `border-radius: 8px` rounds all four corners.
-- `cursor: pointer` changes the mouse cursor to a hand when it is over a button.
+- `padding: 9px 12px` задава 9 пиксела отгоре и отдолу и 12 пиксела отляво и отдясно.
+- `background-color: white` задава бял фон.
+- `color: #292832` задава тъмносив текст.
+- `border: 1px solid #deded7` добавя светлосива рамка с дебелина 1 пиксел.
+- `border-radius: 8px` закръгля ъглите.
+- `cursor: pointer` показва ръка вместо стрелка при посочване на бутона.
 
-### Button hover state
+### Състояние при посочване
 
 ```css
 button:hover {
@@ -100,11 +100,9 @@ button:hover {
 }
 ```
 
-`:hover` is a **pseudo-class**. It selects a button while the user's pointer is over it.
+`:hover` е псевдоклас. Избира бутона, когато показалецът на мишката е върху него. При това състояние фона става светлорозов.
 
-Only the background changes for this state. The existing text color, border, padding, and dimensions remain the same.
-
-## 5. Links
+## 5. Връзки
 
 ```css
 a {
@@ -112,14 +110,13 @@ a {
 }
 ```
 
-This rule applies to every anchor `<a>` element.
+Това правило избира всички `<a>` елемента.
 
-- `color: inherit` makes a link use the text color of its parent instead of the browser's default blue link color.
-- Most links are later given more specific styling using `nav a`, `.tabs a`, or an active/selected rule.
+- `inherit` наследява цвета на текст от родителския елемент.
+- По този начин връзките не получават автоматично син цвят от браузъра.
+- По-специфичните правила за навигацията или разделите определят останалия им външен вид.
 
-For example, a link inside an element with dark text will normally inherit that dark text color.
-
-## 6. Main dashboard grid
+## 6. Основна CSS Grid структура
 
 ```css
 .dashboard {
@@ -134,22 +131,20 @@ For example, a link inside an element with dark text will normally inherit that 
 }
 ```
 
-`.dashboard` matches the outer `<div class="dashboard">`.
+`.dashboard` избира `<div class="dashboard">`.
 
-- `display: grid` changes the element into a CSS Grid container.
-- `grid-template-columns: 220px 1fr` creates two columns:
-  - the first column is exactly 220 pixels wide;
-  - `1fr` uses all remaining horizontal space.
-- `max-width: 1400px` prevents the dashboard from becoming wider than 1,400 pixels.
-- `min-height: 90vh` makes the dashboard at least 90% of the viewport height. `vh` means viewport height.
-- `margin: 0 auto` removes top and bottom margin and horizontally centers the dashboard. `auto` is possible because the element has a maximum width.
-- `background-color: white` makes the dashboard white.
-- `border: 1px solid #deded7` creates a light border around it.
-- `border-radius: 16px` rounds the outer corners.
+- `display: grid` превръща елемента в контейнер на CSS Grid.
+- `grid-template-columns: 220px 1fr` създава две колони:
+  - първата колона е точно 220 пиксела;
+  - `1fr` заема останалото свободно място.
+- `max-width: 1400px` ограничава ширината.
+- `min-height: 90vh` задава минимална височина от 90% от височината на видимия прозорец.
+- `margin: 0 auto` премахва вертикалната външна граница и центрира таблото хоризонтално.
+- `background-color: white` задава бял фон.
+- `border: 1px solid #deded7` добавя светла рамка.
+- `border-radius: 16px` закръгля външните ъгли.
 
-The only direct grid items are the sidebar and the main content. The 220-pixel first column contains the sidebar, and the flexible second column contains the main content.
-
-## 7. Sidebar
+## 7. Странична лента
 
 ```css
 .sidebar {
@@ -159,13 +154,13 @@ The only direct grid items are the sidebar and the main content. The 220-pixel f
 }
 ```
 
-`.sidebar` matches `<aside class="sidebar">`.
+`.sidebar` избира `<aside class="sidebar">`.
 
-- `padding: 20px 14px` adds 20 pixels above and below and 14 pixels left and right.
-- `background-color: #f7f6fb` gives the sidebar a very light purple/gray background.
-- `border-right: 1px solid #deded7` adds a border separating the sidebar from the main content.
+- `padding: 20px 14px` задава 20 пиксела вертикално и 14 пиксела хоризонтално.
+- `background-color: #f7f6fb` задава светлосиво-лилав фон.
+- `border-right: 1px solid #deded7` разделя страничната лента от основното съдържание.
 
-### Brand name
+### Име на продукта
 
 ```css
 .brand {
@@ -174,17 +169,9 @@ The only direct grid items are the sidebar and the main content. The 220-pixel f
 }
 ```
 
-`.brand` matches the `<div class="brand">`.
+`margin: 0 8px 24px` задава последователно горна, дясна, долна и лява граница: 0, 8, 24 и 8 пиксела. `font-size: 16px` прави името малко по-голямо от основния текст.
 
-- `margin: 0 8px 24px` uses four-side shorthand:
-  - 0 top;
-  - 8 pixels right;
-  - 24 pixels bottom;
-  - 8 pixels left.
-- `font-size: 16px` makes the brand text larger than the 15-pixel body default.
-- The `<strong>` element inside it continues to use strong semantic/bold rendering.
-
-### Sidebar navigation layout
+### Вертикална навигация
 
 ```css
 .sidebar nav {
@@ -193,14 +180,12 @@ The only direct grid items are the sidebar and the main content. The 220-pixel f
 }
 ```
 
-This selects a `<nav>` that is a descendant of `.sidebar`.
+Този селектор избира `<nav>`, който се намира в `.sidebar`.
 
-- `display: flex` creates a Flexbox container.
-- `flex-direction: column` places the navigation items vertically instead of horizontally.
+- `display: flex` включва Flexbox.
+- `flex-direction: column` подрежда елементите вертикално един под друг.
 
-The `<p>` headings and `<a>` links become flex items and therefore appear in document order in a column.
-
-### Navigation section headings
+### Заглавия в навигацията
 
 ```css
 .nav-heading {
@@ -212,15 +197,15 @@ The `<p>` headings and `<a>` links become flex items and therefore appear in doc
 }
 ```
 
-This styles every element with `class="nav-heading"`: “Workspace,” “Popular,” and “Your workspace.”
+Правилото стилизира “Workspace”, “Popular” и “Your workspace”.
 
-- `margin: 18px 8px 6px` means 18 pixels top, 8 pixels right, 6 pixels bottom, and 8 pixels left.
-- `color: #77747e` makes the labels medium gray.
-- `font-size: 12px` makes them small.
-- `font-weight: bold` makes them bold.
-- `text-transform: uppercase` changes the visual text to uppercase even though the HTML remains in title case.
+- `margin: 18px 8px 6px` задава горно и странично отстояние.
+- `color: #77747e` задава средно сив цвят.
+- `font-size: 12px` намалява размера.
+- `font-weight: bold` удебелява текста.
+- `text-transform: uppercase` го показва с главни букви.
 
-### Navigation links
+### Връзки в навигацията
 
 ```css
 nav a {
@@ -231,14 +216,12 @@ nav a {
 }
 ```
 
-This rule applies to every `<a>` inside a `<nav>`. It affects both sidebar links and tab links.
+- `display: block` прави връзката блоков елемент и използва цялата ширина.
+- `padding: 8px` създава вътрешно отстояние.
+- `border-radius: 8px` закръгля фона.
+- `text-decoration: none` премахва подчертаването.
 
-- `display: block` makes each link fill the available width rather than behave only as inline text.
-- `padding: 8px` creates spacing around its text.
-- `border-radius: 8px` rounds the link's background area.
-- `text-decoration: none` removes the browser's underline.
-
-### Navigation hover
+### Подчертаване при посочване
 
 ```css
 nav a:hover {
@@ -246,11 +229,9 @@ nav a:hover {
 }
 ```
 
-When the pointer is over a navigation link, its background becomes light gray-purple.
+Когато курсорът е върху връзка в навигацията, фонът става светлосиво-лилав.
 
-This rule does not remove the general `nav a` styles. It adds or replaces the background declaration for the hovered state.
-
-### Active and selected links
+### Активна и избрана връзка
 
 ```css
 nav a.active,
@@ -261,20 +242,13 @@ nav a.active,
 }
 ```
 
-This is a selector list. The rule applies to:
+Това групово правило стилизира активната връзка в страничната лента и избрания таб.
 
-- `<a class="active">`, when the link is inside a `<nav>`; and
-- `<a class="selected">`, when the link is inside `.tabs`.
+- активният елемент има светлорозов фон;
+- текстът му е розов;
+- текстът е удебелен.
 
-The shared declarations make it visually clear which item is active:
-
-- the background is a light pink;
-- the text is pink;
-- the text is bold.
-
-Because both selectors are in one rule, changes to active and selected navigation states can be maintained in one place.
-
-## 8. Main content
+## 8. Основно съдържание
 
 ```css
 .main-content {
@@ -283,14 +257,12 @@ Because both selectors are in one rule, changes to active and selected navigatio
 }
 ```
 
-`.main-content` matches `<main class="main-content">`.
+`.main-content` избира `<main class="main-content">`.
 
-- `min-width: 0` prevents a long table or wide child content from forcing the grid column wider than intended.
-- `padding: 28px` creates 28 pixels of space around all content in the main column.
+- `min-width: 0` позволява голямо съдържание да не разширява принудително Grid колоната.
+- `padding: 28px` оставя вътрешно отстояние около съдържанието.
 
-The `overflow-x: auto` rule on `.events` can then allow the table to scroll inside its panel instead of breaking the grid.
-
-## 9. Shared Flexbox layout
+## 9. Общи Flexbox настройки
 
 ```css
 .topbar,
@@ -308,21 +280,15 @@ The `overflow-x: auto` rule on `.events` can then allow the table to scroll insi
 }
 ```
 
-This selector list groups elements that share Flexbox settings.
+Всички изброени елементи стават flex контейнери.
 
-- `display: flex` makes every selected element a flex container.
-- `align-items: center` vertically centers flex items in a row.
-- `justify-content: space-between` distributes items across the main axis, leaving free space between them.
-- `gap: 10px` adds 10 pixels of space between flex items.
+- `align-items: center` подравнява елементите вертикално по центъра.
+- `justify-content: space-between` разпределя свободното място между елементите.
+- `gap: 10px` добавя разстояние от 10 пиксела между децата.
 
-Several of these elements override `justify-content` later:
+Някои конкретни класове променят `justify-content` по-късно в документа.
 
-- `.tabs` changes it to `flex-start`.
-- `.toolbar` and `.table-tools` change it to `flex-start`.
-
-The latest matching rule wins for that property.
-
-## 10. Top bar
+## 10. Горна лента
 
 ```css
 .topbar {
@@ -332,13 +298,7 @@ The latest matching rule wins for that property.
 }
 ```
 
-`.topbar` matches the `<header class="topbar">`.
-
-- `margin-bottom: 18px` adds space below the bar.
-- `padding: 10px` adds 10 pixels inside the bar.
-- `border: 1px solid #deded7` gives it a light border.
-
-### Breadcrumb
+Тази лента получава долна граница от 18 пиксела, вътрешно отстояние и светла рамка.
 
 ```css
 .breadcrumb {
@@ -346,9 +306,7 @@ The latest matching rule wins for that property.
 }
 ```
 
-The breadcrumb text is bold. It is also the first flex item in the top bar.
-
-### Muted text
+Текстът на навигационния път се показва удебелен.
 
 ```css
 .muted,
@@ -358,13 +316,9 @@ The breadcrumb text is bold. It is also the first flex item in the top bar.
 }
 ```
 
-This selector list gives three kinds of text a muted gray color:
+Това общо правило задава сив цвят на второстепенния текст: наклонената черта в пътя, описанието и бележката долу.
 
-- elements with `.muted`, such as the slash in the breadcrumb;
-- `.description`, below the page heading;
-- `.footer-note`, at the bottom of the event table.
-
-## 11. Live tag
+## 11. Малки етикети
 
 ```css
 .tag {
@@ -377,18 +331,16 @@ This selector list gives three kinds of text a muted gray color:
 }
 ```
 
-Every element with `class="tag"` uses a small, pill-shaped pink label.
+Етикетите изглеждат като малки розови таблетки.
 
-- `padding: 5px 10px` creates vertical 5-pixel and horizontal 10-pixel spacing.
-- `background-color: #fce8f0` makes a pale-pink background.
-- `color: #d61f69` makes the text pink.
-- `border-radius: 16px` gives the label strongly rounded ends.
-- `font-size: 12px` makes it small.
-- `font-weight: bold` makes it prominent.
+- фоновият цвят е светлорозов;
+- текстът е розов и удебелен;
+- размерът е 12 пиксела;
+- силно закръгленият ръб е 16 пиксела.
 
-The HTML uses this style for the “LIVE” label and “All events” label.
+Този стил се използва за `LIVE` и `All events`.
 
-## 12. Team invitation area
+## 12. Покана за екипа
 
 ```css
 .invite {
@@ -399,13 +351,7 @@ The HTML uses this style for the “LIVE” label and “All events” label.
 }
 ```
 
-`.invite` matches `<section class="invite panel">`.
-
-- It is a flex container because `.invite` was included in the shared Flexbox selector list.
-- `margin-bottom: 18px` separates it from the tabs below.
-- `padding: 12px` creates space inside the box.
-- `border: 1px solid #deded7` gives it a light border.
-- `border-radius: 10px` rounds its corners.
+Панелът за покана е flex контейнер с долно отстояние, вътрешно отстояние, рамка и закръглени ъгли.
 
 ```css
 .invite p {
@@ -413,9 +359,7 @@ The HTML uses this style for the “LIVE” label and “All events” label.
 }
 ```
 
-This selects paragraphs that are descendants of `.invite`. It removes the browser's default paragraph margin so the paragraph aligns cleanly with the button.
-
-### Outline button
+Това премахва стандартната външна граница на абзаца вътре в поканата.
 
 ```css
 .outline-button {
@@ -423,11 +367,9 @@ This selects paragraphs that are descendants of `.invite`. It removes the browse
 }
 ```
 
-This rule only changes the text color of elements with `class="outline-button"`. It is used by the team-invitation button.
+Бутонът за покана получава розов цвят на текста. Общото правило за всички бутони все още задава фон, рамка, padding и закръгляне.
 
-It does not remove the general button border or change the button's padding, because `.outline-button` and `button` both match the same element.
-
-## 13. Activity tabs
+## 13. Раздели на Activity
 
 ```css
 .tabs {
@@ -438,12 +380,7 @@ It does not remove the general button border or change the button's padding, bec
 }
 ```
 
-`.tabs` matches `<nav class="tabs">`.
-
-- `justify-content: flex-start` places the tab links at the start instead of spreading them across the row.
-- `margin-bottom: 20px` separates tabs from the page heading.
-- `padding-bottom: 8px` creates space above the bottom border.
-- `border-bottom: 1px solid #deded7` adds a divider below all tabs.
+Разделите се подреждат отляво с `justify-content: flex-start`. Имат долна граница и отделяне от заглавната секция.
 
 ```css
 .tabs a {
@@ -453,15 +390,9 @@ It does not remove the general button border or change the button's padding, bec
 }
 ```
 
-This styles the tab links.
+Връзките на табовете получават собствено padding и закръглен фон. Подчертаването се премахва.
 
-- `padding: 7px 10px` provides vertical 7-pixel and horizontal 10-pixel spacing.
-- `border-radius: 8px` rounds the link background.
-- `text-decoration: none` removes underlines.
-
-The shared `nav a` rule also applies, but the `.tabs a` rule provides tab-specific padding.
-
-## 14. Page heading
+## 14. Заглавие на страницата
 
 ```css
 .page-heading {
@@ -470,10 +401,7 @@ The shared `nav a` rule also applies, but the `.tabs a` rule provides tab-specif
 }
 ```
 
-`.page-heading` already inherits Flexbox declarations from the shared selector list.
-
-- `align-items: flex-end` aligns the heading and tag to the bottom of the flex row instead of their vertical centers.
-- `margin-bottom: 18px` separates the heading area from the toolbar.
+Елементите в `.page-heading` са подравнени към долния ръб, а секцията има долно отстояние.
 
 ```css
 .eyebrow {
@@ -483,11 +411,7 @@ The shared `nav a` rule also applies, but the `.tabs a` rule provides tab-specif
 }
 ```
 
-The `INSIGHTS` label:
-
-- has 4 pixels of space below it;
-- uses muted gray text;
-- uses 12-pixel text.
+Надписът `INSIGHTS` е малък, сив и има малко място под себе си.
 
 ```css
 h1 {
@@ -496,10 +420,7 @@ h1 {
 }
 ```
 
-This styles the main `<h1>`.
-
-- `margin: 0` removes browser-added heading margin.
-- `font-size: 36px` makes “Activity” large.
+Основното заглавие има размер 36 пиксела и няма стандартна външна граница.
 
 ```css
 .description {
@@ -507,11 +428,9 @@ This styles the main `<h1>`.
 }
 ```
 
-This removes the default bottom margin from the description paragraph.
+Абзацът с описанието няма долна външна граница.
 
-The `.description` element already receives muted gray from the shared muted-text rule.
-
-## 15. Toolbars
+## 15. Ленти с инструменти
 
 ```css
 .toolbar,
@@ -522,13 +441,10 @@ The `.description` element already receives muted gray from the shared muted-tex
 }
 ```
 
-Both `<section>` toolbars use this rule.
+Двете ленти подреждат бутоните отляво.
 
-- `justify-content: flex-start` puts buttons at the left.
-- `flex-wrap: wrap` allows buttons to move to a new row when the available width is not enough.
-- `margin-bottom: 12px` separates them from the next section.
-
-They also receive `display: flex`, `align-items: center`, and `gap: 10px` from the shared flex selector list.
+- `flex-wrap: wrap` позволява бутони да преминават на нов ред при недостиг на място.
+- `margin-bottom: 12px` разделя лентата от следващата секция.
 
 ```css
 .toolbar-spacer {
@@ -536,9 +452,7 @@ They also receive `display: flex`, `align-items: center`, and `gap: 10px` from t
 }
 ```
 
-The element with `.toolbar-spacer` takes any remaining free horizontal space inside `.toolbar`.
-
-It pushes the following buttons toward the right while leaving a flexible empty area between controls.
+Празният елемент заема цялото останало свободно място. Така следващите бутони се преместят вдясно.
 
 ```css
 .tool-group {
@@ -546,9 +460,7 @@ It pushes the following buttons toward the right while leaving a flexible empty 
 }
 ```
 
-The `.tool-group` flex container can wrap its buttons onto additional lines.
-
-### Tool buttons
+Групата с действия може да прехвърля бутоните си на нов ред.
 
 ```css
 .filter-button,
@@ -558,15 +470,9 @@ The `.tool-group` flex container can wrap its buttons onto additional lines.
 }
 ```
 
-This rule sets a white background for:
+Тези бутони получават бял фон в допълнение към общото оформление на всички `<button>`.
 
-- filter toolbar buttons;
-- the quiet Help button;
-- buttons at the right side of table rows.
-
-The general `button` rule supplies their common padding, text color, border, rounded corners, and cursor. The hover rule also remains active for these buttons.
-
-## 16. Event table panel
+## 16. Таблица със събития
 
 ```css
 .events {
@@ -576,13 +482,10 @@ The general `button` rule supplies their common padding, text color, border, rou
 }
 ```
 
-`.events` matches `<section class="events panel">`.
+`.events` е контейнерът около таблицата.
 
-- `overflow-x: auto` allows horizontal scrolling when the table is wider than the panel.
-- `border: 1px solid #deded7` puts a light border around the table area.
-- `border-radius: 10px` rounds the outer corners.
-
-The scroll behavior is needed for small screens or wide table content.
+- `overflow-x: auto` показва хоризонтална лента за превъртане, ако таблицата е по-широка от контейнера.
+- рамката и закръглянето отделят секцията от останалата страница.
 
 ```css
 table {
@@ -592,13 +495,9 @@ table {
 }
 ```
 
-This rule styles every `<table>`.
-
-- `width: 100%` makes the table use the full available width of `.events`.
-- `border-collapse: collapse` combines adjacent borders into one shared border instead of drawing separate doubled borders.
-- `text-align: left` aligns all table text to the left.
-
-### Table cells
+- таблицата използва цялата налична ширина;
+- `border-collapse: collapse` слива съседните граници;
+- текстът се подравнява вляво.
 
 ```css
 th,
@@ -608,14 +507,11 @@ td {
 }
 ```
 
-This rule applies to both table headers (`<th>`) and table data cells (`<td>`).
+Това правило стилизира заглавни и данни клетки:
 
-- `padding: 12px 10px` creates 12 pixels above and below and 10 pixels left and right.
-- `border-bottom: 1px solid #deded7` draws a divider under every row.
-
-The padding gives text more readable space, while the border visually separates rows.
-
-### Table headers
+- 12 пиксела вертикално padding;
+- 10 пиксела хоризонтално padding;
+- светла граница под всяка клетка.
 
 ```css
 th {
@@ -625,15 +521,7 @@ th {
 }
 ```
 
-This rule styles the header row:
-
-- the background is very light purple/gray;
-- the text is medium gray;
-- the text is 12 pixels tall.
-
-It does not set `font-weight: bold`, because browsers use bold by default for `<th>` elements.
-
-### Hovered table row
+Заглавната редица има светъл фон, сив текст и малък размер на шрифта. `<th>` обикновено е удебелен по подразбиране.
 
 ```css
 tbody tr:hover {
@@ -641,13 +529,9 @@ tbody tr:hover {
 }
 ```
 
-This rule selects a table body row (`tr`) while the pointer is over it.
+При посочване на ред в тялото на таблицата неговият фон става леко лилав. Заглавието не е засегнато.
 
-`tbody` limits the effect to data rows, not the header row. It changes the full row background to very light purple.
-
-The row's content, text color, and border remain unchanged.
-
-## 17. Person identifier dot
+## 17. Кръгл индикатор за потребител
 
 ```css
 .person-dot {
@@ -660,16 +544,14 @@ The row's content, text color, and border remain unchanged.
 }
 ```
 
-This rule styles each `<span class="person-dot">`, currently containing “0.”
+- `display: inline-block` позволява padding и остава в една линия с текста.
+- `margin-right: 5px` отделя индикатора от потребителския идентификатор.
+- `padding: 3px 7px` определя вътрешния размер.
+- `background-color: #555f9e` задава синьо-лилав фон.
+- `color: white` прави буквите бели.
+- `border-radius: 50%` прави елемента кръгъл.
 
-- `display: inline-block` allows width and padding while keeping the element in the line of text.
-- `margin-right: 5px` adds space after the dot and before the user ID.
-- `padding: 3px 7px` creates its interior size.
-- `background-color: #555f9e` gives it muted blue-purple.
-- `color: white` makes the `0` text white.
-- `border-radius: 50%` makes its corners fully elliptical/circular.
-
-## 18. Footer
+## 18. Бележка долу
 
 ```css
 .footer-note {
@@ -678,64 +560,60 @@ This rule styles each `<span class="person-dot">`, currently containing “0.”
 }
 ```
 
-The footer:
+Бележката получава:
 
-- receives muted gray text from the shared `.muted, .description, .footer-note` rule;
-- has 10 pixels of vertical padding;
-- has 4 pixels of horizontal padding;
-- uses 12-pixel text.
+- сив цвят от общото правило `.muted, .description, .footer-note`;
+- 10 пиксела вертикално padding;
+- 4 пиксела хоризонтално padding;
+- размер на шрифта 12 пиксела.
 
-## 19. Cascade and specificity
+## 19. Cascade и специфичност
 
-CSS rules do not always act independently. The browser uses the **cascade** to decide which matching declaration wins.
+CSS използва каскадния принцип, за да реши кое правило да има приоритет.
 
-The current stylesheet demonstrates specificity and source-order in several places:
+- По-конкретният селектор има предимство пред общия.
+- При равна специфичност печели по-късното правило.
+- Директно зададеното свойство има предимство пред наследеното.
+- Елементите могат да съответстват на няколко правила едновременно.
 
-1. A general `button` rule defines white buttons.
-2. `.filter-button`, `.quiet-button`, and `.row-button` match the same buttons and set the same white background.
-3. `button:hover` has greater relevance for hover because it is a hover pseudo-class.
-4. `nav a.active` and `.tabs a.selected` override normal link styling with pink active colors.
-5. `.toolbar` and `.table-tools` override `justify-content: space-between` from the shared flex selector with `justify-content: flex-start`.
+Примерите в този проект са:
 
-In general:
+1. `button` задава общи стилове за всички бутони.
+2. `.filter-button`, `.quiet-button` и `.row-button` задават бял фон.
+3. `button:hover` променя фона при посочване.
+4. `nav a.active` и `.tabs a.selected` обозначават избрани елементи.
+5. `.toolbar` и `.table-tools` заменят общото `justify-content: space-between` с `flex-start`.
 
-- an inline style would have the highest priority;
-- a more specific selector wins over a less specific one;
-- later declarations can win when specificity is equal;
-- inheritance supplies values from ancestors, but direct declarations take priority.
+## 20. Използваните класове
 
-## 20. HTML classes used by this stylesheet
-
-The most important matching relationships are:
-
-| CSS class or element | HTML usage |
+| CSS клас или елемент | HTML употреба |
 |---|---|
-| `.dashboard` | Outer dashboard grid |
-| `.sidebar` | Left navigation area |
-| `.brand` | Product name |
-| `.nav-heading` | Sidebar section title |
-| `.active` | Currently selected sidebar link |
-| `.main-content` | Right-hand page content |
-| `.topbar` | Top breadcrumb and status row |
-| `.muted` | Muted slash and small text |
-| `.tag` | LIVE and All events labels |
-| `.invite` | Team invitation panel |
-| `.outline-button` | Pink-text invitation button |
-| `.tabs` | Events, Live, and Sessions navigation |
-| `.selected` | Currently selected tab |
-| `.page-heading` | Activity title and description |
-| `.eyebrow` | INSIGHTS label |
-| `.toolbar` | Main event filter buttons |
-| `.toolbar-spacer` | Flexible empty space before final filter buttons |
-| `.table-tools` | Reload and table actions |
-| `.tool-group` | Right-hand table action buttons |
-| `.events` | Scrollable table container |
-| `.person-dot` | Circular person identifier |
-| `.footer-note` | Recent-events footer text |
+| `.dashboard` | Външна Grid структура |
+| `.sidebar` | Лява навигационна лента |
+| `.brand` | Име на продукта |
+| `.nav-heading` | Заглавие на секция в навигацията |
+| `.active` | Избраната връзка |
+| `.main-content` | Основно съдържание вдясно |
+| `.topbar` | Горна лента |
+| `.muted` | Второстепенен сив текст |
+| `.tag` | Етикетите LIVE и All events |
+| `.invite` | Панел за покана |
+| `.outline-button` | Бутон за покана |
+| `.tabs` | Раздели Events, Live и Sessions |
+| `.selected` | Избраният раздел |
+| `.page-heading` | Заглавие и описание |
+| `.eyebrow` | Надпис INSIGHTS |
+| `.toolbar` | Бутони за филтриране |
+| `.toolbar-spacer` | Flex област за свободно място |
+| `.table-tools` | Действия на таблицата |
+| `.tool-group` | Група бутони за таблицата |
+| `.events` | Контейнер с таблица |
+| `.person-dot` | Кръгъл индикатор |
+| `.footer-note` | Бележка в долната част |
 
-## 21. Layout behavior
+## 21. Цялостно оформление
 
-The complete layout has a clear structure:
+Структурата на страницата е:
 
 ```text
 body
@@ -755,23 +633,17 @@ body
         └── .footer-note
 ```
 
-The dashboard uses CSS Grid for the broad two-column structure. It uses Flexbox inside sections for one-dimensional rows and columns:
+CSS Grid оформя основните две колони. Flexbox подрежда елементите в отделните секции.
 
-- the sidebar navigation is a vertical Flexbox column;
-- the top bar distributes items horizontally;
-- the toolbar wraps controls;
-- the page heading aligns content and label;
-- the tab navigation starts from the left.
+## 22. Какво липсва в текущия файл
 
-## 22. Important accuracy note
+Текущият `styles.css` не съдържа:
 
-The current `styles.css` does not include:
-
-- CSS custom properties or variables;
-- `:focus` or `:focus-visible` keyboard states;
-- `@media` responsive rules;
+- CSS променливи;
+- `:focus` или `:focus-visible` състояния за клавиатура;
+- `@media` правила за адаптивен дизайн;
 - `@media (prefers-reduced-motion: reduce)`;
 - `box-shadow`;
-- CSS transitions or keyframe animations.
+- CSS преходи или анимации.
 
-Those features were mentioned in an earlier short summary, but they are not present in the current stylesheet. The current page instead relies on grid layout, flex layout, spacing, borders, border radius, hover states, wrapping, and horizontal table overflow.
+Тези функции са били споменати в предишно кратко резюме, но не са налични в текущия CSS. Страницата използва Grid и Flexbox, отстояния, рамки, закръглени ъгли, hover състояния, пренасяне на елементи и хоризонтално превъртане на таблицата.
