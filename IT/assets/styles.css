@@ -1,43 +1,240 @@
+/* Basic styles for the activity page */
+
+* {
+  box-sizing: border-box;
+}
+
 body {
-    margin: 10;
-    padding: 0;
-    width: fit-content;
-    display: flex;
-    align-items: center;
-}
-
-label {
-    color: black;
-    font-family: 'Courier New', Courier, monospace;
-    margin: 5px;
-}
-.formcard {
-    display: flex;
-    border: black solid;
-    border-radius: 10px;
-    justify-content: center;
-    align-items: center;
-    box-sizing: content-box;  
-    background-color: lightblue;
-
-
-
-}
-
-input {
-        margin: 5px;
-        padding: 10px;
-}
-
-form {
-    display: flex;
-    flex-direction: column;
+  margin: 0;
+  padding: 20px;
+  background-color: #f1f0ff;
+  color: #17152e;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
 }
 
 button {
-    margin: 20px;
+  padding: 9px 12px;
+  background-color: white;
+  color: #292832;
+  border: 1px solid #deded7;
+  border-radius: 8px;
+  cursor: pointer;
 }
 
-#email {
-    margin-bottom: 20px;
+button:hover {
+  background-color: #fce8f0;
+}
+
+a {
+  color: inherit;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  max-width: 1400px;
+  min-height: 90vh;
+  margin: 0 auto;
+  background-color: white;
+  border: 1px solid #deded7;
+  border-radius: 16px;
+}
+
+.sidebar {
+  padding: 20px 14px;
+  background-color: #f7f6fb;
+  border-right: 1px solid #deded7;
+}
+
+.brand {
+  margin: 0 8px 24px;
+  font-size: 16px;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-heading {
+  margin: 18px 8px 6px;
+  color: #77747e;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+nav a {
+  display: block;
+  padding: 8px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+nav a:hover {
+  background-color: #eeedf5;
+}
+
+nav a.active,
+.tabs a.selected {
+  background-color: #fce8f0;
+  color: #d61f69;
+  font-weight: bold;
+}
+
+.main-content {
+  min-width: 0;
+  padding: 28px;
+}
+
+.topbar,
+.top-actions,
+.invite,
+.tabs,
+.page-heading,
+.toolbar,
+.table-tools,
+.tool-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.topbar {
+  margin-bottom: 18px;
+  padding: 10px;
+  border: 1px solid #deded7;
+}
+
+.breadcrumb {
+  font-weight: bold;
+}
+
+.muted,
+.description,
+.footer-note {
+  color: #77747e;
+}
+
+.tag {
+  padding: 5px 10px;
+  background-color: #fce8f0;
+  color: #d61f69;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.invite {
+  margin-bottom: 18px;
+  padding: 12px;
+  border: 1px solid #deded7;
+  border-radius: 10px;
+}
+
+.invite p {
+  margin: 0;
+}
+
+.outline-button {
+  color: #d61f69;
+}
+
+.tabs {
+  justify-content: flex-start;
+  margin-bottom: 20px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #deded7;
+}
+
+.tabs a {
+  padding: 7px 10px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.page-heading {
+  align-items: flex-end;
+  margin-bottom: 18px;
+}
+
+.eyebrow {
+  margin-bottom: 4px;
+  color: #77747e;
+  font-size: 12px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 36px;
+}
+
+.description {
+  margin-bottom: 0;
+}
+
+.toolbar,
+.table-tools {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.toolbar-spacer {
+  flex-grow: 1;
+}
+
+.tool-group {
+  flex-wrap: wrap;
+}
+
+.filter-button,
+.quiet-button,
+.row-button {
+  background-color: white;
+}
+
+.events {
+  overflow-x: auto;
+  border: 1px solid #deded7;
+  border-radius: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 12px 10px;
+  border-bottom: 1px solid #deded7;
+}
+
+th {
+  background-color: #f8f7fc;
+  color: #77747e;
+  font-size: 12px;
+}
+
+tbody tr:hover {
+  background-color: #faf9fd;
+}
+
+.person-dot {
+  display: inline-block;
+  margin-right: 5px;
+  padding: 3px 7px;
+  background-color: #555f9e;
+  color: white;
+  border-radius: 50%;
+}
+
+.footer-note {
+  padding: 10px 4px;
+  font-size: 12px;
 }
