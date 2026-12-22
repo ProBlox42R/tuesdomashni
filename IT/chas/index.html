@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Greeting</title>
+</head>
+<body>
+	<label for="name">Enter your name:</label>
+	<input id="name" type="text" placeholder="Your name">
+	<button id="greetButton" type="button">Greet</button>
+	<p id="greeting" aria-live="polite"></p>
+
+	<script>
+		document.getElementById("greetButton").addEventListener("click", function () {
+			const name = document.getElementById("name").value.trim();
+			document.getElementById("greeting").textContent = "Hello, " + (name || "there") + "!";
+		});
+	</script>
+</body>
+</html>
+ 
